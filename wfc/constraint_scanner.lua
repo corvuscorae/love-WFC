@@ -1,1 +1,0 @@
--- loops over an input image and find constraints

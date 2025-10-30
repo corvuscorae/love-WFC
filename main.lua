@@ -1,23 +1,15 @@
 require("utils.helpers")
-local Tileset = require("utils.Tileset")
-local Tilemap = require("utils.Tilemap")
---require "utils.Tilemap"
+local Tileset = require("classes.Tileset")
+local Tilemap = require("classes.Tilemap")
+local input_maps = require("wfc.input.input_maps")
+local constraints = require("wfc.constraints")
 
 function love.load()
-    tileset = Tileset:new("assets/tileset.png", 3, 2, 2)
+    tileset = Tileset:new("assets/tileset.png", 5, 9, 1)
     quads = tileset.quads
 
     tilemap = Tilemap:new(
-        {
-            {1, 6, 6, 2, 1, 6, 6, 2},
-            {3, 0, 0, 4, 5, 0, 0, 3},
-            {3, 0, 0, 0, 0, 0, 0, 3},
-            {4, 2, 0, 0, 0, 0, 1, 5},
-            {1, 5, 0, 0, 0, 0, 4, 2},
-            {3, 0, 0, 0, 0, 0, 0, 3},
-            {3, 0, 0, 1, 2, 0, 0, 3},
-            {4, 6, 6, 5, 4, 6, 6, 5}
-        },
+        input_maps[1],
         tileset
     )
 
